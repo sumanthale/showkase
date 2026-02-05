@@ -1,163 +1,233 @@
-import { Sparkles, Play, ArrowDown } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { Sparkles, Play, ArrowDown } from "lucide-react";
+import { useEffect, useState } from "react";
+import { FlipWords } from "./ui/text-flip";
+import { cn } from "../lib/utils";
 
 export default function Hero() {
   const [isVisible, setIsVisible] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     setIsVisible(true);
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const x = (e.clientX / window.innerWidth - 0.5) * 20;
-      const y = (e.clientY / window.innerHeight - 0.5) * 20;
-      setMousePosition({ x, y });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black">
-      {/* Animated gradient orbs */}
-      <div className="absolute inset-0">
-        <div
-          className="absolute top-1/4 left-1/4 w-96 h-96 bg-pink-500/20 rounded-full blur-3xl animate-pulse-glow"
-          style={{ transform: `translate(${mousePosition.x}px, ${mousePosition.y}px)` }}
-        />
-        <div
-          className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse-glow animation-delay-400"
-          style={{ transform: `translate(${-mousePosition.x}px, ${-mousePosition.y}px)` }}
-        />
-        <div
-          className="absolute top-1/2 left-1/2 w-[600px] h-[600px] bg-cyan-400/10 rounded-full blur-3xl animate-pulse-glow animation-delay-800"
-          style={{ transform: `translate(-50%, -50%) translate(${mousePosition.x * 0.5}px, ${mousePosition.y * 0.5}px)` }}
-        />
-      </div>
+    <div className="relative flex w-full items-center justify-center bg-white dark:bg-black">
+      {/* subtle grid background */}
+      <div
+        className={cn(
+          "absolute inset-0",
+          "[background-size:40px_40px]",
+          "[background-image:linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)]",
+          "dark:[background-image:linear-gradient(to_right,#262626_1px,transparent_1px),linear-gradient(to_bottom,#262626_1px,transparent_1px)]"
+        )}
+        aria-hidden
+      />
 
-      {/* Grid overlay */}
-      <div className="absolute inset-0 opacity-20">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `
-              linear-gradient(rgba(236, 72, 153, 0.1) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(236, 72, 153, 0.1) 1px, transparent 1px)
-            `,
-            backgroundSize: '100px 100px'
-          }}
-        />
-      </div>
+      {/* vignette mask */}
+      <div
+        className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)] dark:bg-black"
+        aria-hidden
+      />
 
-      {/* Floating particles */}
-      <div className="absolute inset-0 pointer-events-none">
-        {[...Array(40)].map((_, i) => (
+      <section className="relative min-h-[60vh] md:min-h-screen flex items-center justify-center overflow-hidden">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 lg:px-12 py-16 sm:py-24 md:py-32 text-center">
+          {/* Badge */}
           <div
-            key={i}
-            className="absolute w-1 h-1 bg-white rounded-full animate-pulse-glow"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${2 + Math.random() * 4}s`,
-              opacity: Math.random() * 0.5 + 0.3
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-32 text-center">
-        {/* Badge */}
-        <div
-          className={`inline-flex items-center gap-2 px-6 py-3 rounded-full glass border border-white/10 text-white text-sm font-medium mb-10 hover:border-pink-500/30 transition-all duration-500 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          <Sparkles size={18} className="text-pink-400 animate-pulse-glow" />
-          <span className="font-semibold">10+ Years of Creative Excellence</span>
-        </div>
-
-        {/* Main headline */}
-        <h1
-          className={`text-6xl md:text-8xl lg:text-9xl font-bold mb-8 tracking-tight leading-[0.95] transition-all duration-1000 animation-delay-200 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-          }`}
-        >
-          <span className="text-white text-glow-white">Where Brands</span>
-          <br />
-          <span className="gradient-text text-glow-pink animate-gradient">
-            Meet Stardom
-          </span>
-        </h1>
-
-        {/* Subtitle */}
-        <p
-          className={`text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto mb-12 leading-relaxed font-light transition-all duration-1000 animation-delay-400 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-          }`}
-        >
-          Turning creativity into spectacle. We craft unforgettable experiences that dominate screens, stages, and social feeds.
-        </p>
-
-        {/* CTA Buttons */}
-        <div
-          className={`flex flex-col sm:flex-row items-center justify-center gap-6 mb-20 transition-all duration-1000 animation-delay-600 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-          }`}
-        >
-          <a
-            href="#contact"
-            className="group relative px-10 py-5 bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 text-white text-lg font-bold rounded-full overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-pink-500/50 hover:scale-105"
+            className={cn(
+              "inline-flex items-center gap-2 rounded-full glass border text-white font-medium mt-10 md:mt-0 mb-8 sm:mb-10 transition-all duration-500",
+              // responsive padding & text
+              "px-3 py-1.5 text-xs sm:px-6 sm:py-3 sm:text-sm",
+              "border-white/10 hover:border-pink-500/30",
+              isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-6"
+            )}
+            style={{ transitionDelay: "80ms" }}
+            aria-hidden={false}
           >
-            <span className="relative z-10 flex items-center gap-2">
-              Let's Create Magic
-              <Sparkles size={20} className="group-hover:rotate-180 transition-transform duration-500" />
+            <Sparkles size={16} className="text-pink-400 animate-pulse-glow" />
+            <span className="font-semibold">
+              10+ Years of Creative Excellence
             </span>
-            <div className="absolute inset-0 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          </a>
+          </div>
 
-          <a
-            href="#work"
-            className="group px-10 py-5 glass text-white text-lg font-bold rounded-full border border-white/10 hover:border-pink-500/50 transition-all duration-300 flex items-center gap-2"
+          {/* Headline */}
+          <h1
+            className={cn(
+              "font-bold mb-6 tracking-tight leading-[0.95] transition-all duration-1000",
+              "text-3xl sm:text-5xl md:text-7xl lg:text-[5.5rem]",
+              isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-8"
+            )}
+            style={{ lineHeight: 0.95 }}
           >
-            <Play size={20} className="group-hover:scale-110 transition-transform" />
-            Watch Showreel
-          </a>
-        </div>
+            <span className="block text-white text-glow-white">
+              Where Brands
+            </span>
 
-        {/* Stats */}
-        <div
-          className={`grid grid-cols-2 md:grid-cols-4 gap-8 max-w-5xl mx-auto transition-all duration-1000 animation-delay-800 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-          }`}
-        >
-          {[
-            { number: '10+', label: 'Years of Excellence', gradient: 'from-pink-500 to-purple-500' },
-            { number: '500+', label: 'Iconic Projects', gradient: 'from-purple-500 to-cyan-400' },
-            { number: '200+', label: 'Global Clients', gradient: 'from-cyan-400 to-pink-500' },
-            { number: '50+', label: 'Industry Awards', gradient: 'from-pink-500 to-purple-500' }
-          ].map((stat, index) => (
-            <div
-              key={index}
-              className="group text-center cursor-pointer hover-lift"
-              style={{ animationDelay: `${index * 100}ms` }}
+            <span className="block mt-3 sm:mt-4">
+              Meet&nbsp;
+              {/* reserve space to avoid layout jump when FlipWords changes */}
+              <span
+                className="inline-block align-baseline"
+                style={{ minHeight: "1.1em", verticalAlign: "middle" }}
+                aria-live="polite"
+              >
+                <FlipWords
+                  words={[
+                    "Stardom",
+                    "Influence",
+                    "Reach",
+                    "Visibility",
+                    "Success",
+                    "Fame",
+                    "Impact",
+                  ]}
+                />
+              </span>
+            </span>
+          </h1>
+
+          {/* Subtitle */}
+          <p
+            className={cn(
+              "text-gray-300 max-w-3xl mx-auto mb-8 sm:mb-12 leading-relaxed font-light transition-all duration-1000",
+              // responsive sizes
+              "text-sm sm:text-lg md:text-xl",
+              isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-8"
+            )}
+            style={{ transitionDelay: "200ms" }}
+          >
+            Turning creativity into spectacle. We craft unforgettable
+            experiences that dominate screens, stages, and social feeds.
+          </p>
+
+          {/* CTA Buttons */}
+          <div
+            className={cn(
+              "flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 mb-10 sm:mb-20 transition-all duration-1000",
+              isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-8"
+            )}
+            style={{ transitionDelay: "320ms" }}
+          >
+            {/* Primary CTA — Compact Magic Button */}
+            <a
+              href="#contact"
+              className="
+      group 
+      w-full sm:w-auto 
+      inline-flex items-center justify-center 
+
+      /* compact on mobile */
+      px-6 py-3 
+      text-base 
+      sm:px-10 sm:py-4 sm:text-lg
+
+      font-semibold 
+      rounded-full 
+      text-white 
+      overflow-hidden
+
+      bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400
+      
+      shadow-[0_0_15px_rgba(236,72,153,0.25)]
+      sm:hover:shadow-[0_0_25px_rgba(236,72,153,0.45)]
+      transition-all duration-500 
+      sm:hover:scale-105 active:scale-95
+    "
             >
-              <div className={`text-5xl md:text-6xl font-bold bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent mb-3 group-hover:scale-110 transition-transform duration-300`}>
-                {stat.number}
-              </div>
-              <div className="text-sm text-gray-400 font-medium">{stat.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
+              <span className="relative z-10 flex items-center gap-2">
+                 <Play
+                size={16}
+                className="transition-transform duration-300 sm:group-hover:scale-125"
+              />
+              <span>Watch Showreel</span>
+                <Sparkles
+                  size={16}
+                  className="transition-transform duration-500 sm:group-hover:rotate-180"
+                />
+              </span>
+              
 
-      {/* Scroll indicator */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 animate-bounce">
-        <span className="text-xs text-gray-400 font-medium tracking-wider uppercase">Scroll to Explore</span>
-        <ArrowDown size={20} className="text-pink-500" />
-      </div>
-    </section>
+              <div
+                className="
+        absolute inset-0 
+        bg-gradient-to-r from-white/20 to-transparent
+        opacity-0 sm:group-hover:opacity-100 
+        transition-opacity duration-500
+      "
+              />
+            </a>
+
+            {/* Secondary CTA — Compact Glass Button */}
+         
+          </div>
+
+          {/* Stats */}
+          <div
+            className={cn(
+              "grid gap-6 mx-auto transition-all duration-1000",
+              // responsive column counts
+              "grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 max-w-4xl",
+              isVisible
+                ? "opacity-100 translate-y-0"
+                : "opacity-0 translate-y-8"
+            )}
+            style={{ transitionDelay: "440ms" }}
+          >
+            {[
+              {
+                number: "10+",
+                label: "Years of Excellence",
+                gradient: "from-pink-500 to-purple-500",
+              },
+              {
+                number: "500+",
+                label: "Iconic Projects",
+                gradient: "from-purple-500 to-cyan-400",
+              },
+              {
+                number: "200+",
+                label: "Global Clients",
+                gradient: "from-cyan-400 to-pink-500",
+              },
+              {
+                number: "50+",
+                label: "Industry Awards",
+                gradient: "from-pink-500 to-purple-500",
+              },
+            ].map((stat, index) => (
+              <div
+                key={index}
+                className="group text-center cursor-pointer hover-lift"
+                style={{ transitionDelay: `${index * 70}ms` }}
+              >
+                <div
+                  className={`text-3xl sm:text-4xl md:text-5xl font-bold bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent mb-2 sm:mb-3 group-hover:scale-105 transition-transform duration-300`}
+                >
+                  {stat.number}
+                </div>
+                <div className="text-xs sm:text-sm text-gray-400 font-medium">
+                  {stat.label}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Scroll indicator - hide on very small screens */}
+        <div className="absolute bottom-1  flex flex-col items-center gap-2 animate-bounce sm:flex ">
+          <span className="text-xs text-gray-400 font-medium tracking-wider uppercase">
+            Scroll to Explore
+          </span>
+          <ArrowDown size={18} className="text-pink-500" />
+        </div>
+      </section>
+    </div>
   );
 }
