@@ -221,9 +221,9 @@ export default function Hero() {
         </div>
 
         {/* Scroll indicator - hide on very small screens */}
-        <div className="absolute bottom-1  flex flex-col items-center gap-2 animate-bounce sm:flex ">
-          <span className="text-xs text-gray-400 font-medium tracking-wider uppercase">
-            Scroll to Explore
+            <div className="absolute bottom-6 hidden sm:flex flex-col items-center gap-2 animate-bounce">
+          <span className="text-xs text-gray-400 uppercase tracking-wider">
+            Scroll
           </span>
           <ArrowDown size={18} className="text-pink-500" />
         </div>

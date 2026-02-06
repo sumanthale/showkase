@@ -57,17 +57,18 @@ export default function Story() {
             <span>Our Story</span>
           </span>
 
-          <h2 className="mt-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+     <h2 className="mt-6 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-gray-900">
             From Seed to
             <br />
-            <span className="inline-block bg-clip-text text-transparent bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400">
+            <span className="bg-clip-text text-transparent bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400">
               Creative Empire
             </span>
           </h2>
 
+
           <p className="mt-4 text-base md:text-lg text-gray-600 font-light">
             What started as a seed in Hyderabad has grown into a thriving creative
-            ecosystem — transforming ambitious ideas into extraordinary
+            ecosystem transforming ambitious ideas into extraordinary
             experiences for the past 10 years.
           </p>
         </header>
@@ -86,7 +87,7 @@ export default function Story() {
             </p>
 
             <p className="text-gray-600 mb-8 leading-relaxed">
-              Today we're a full-service creative powerhouse — combining
+              Today we're a full-service creative powerhouse combining
               advertising, branding, influencer marketing, celebrity
               management and event production into one seamless experience.
             </p>
@@ -122,7 +123,7 @@ export default function Story() {
 
             <div className="mt-8">
               <blockquote className="border-l-4 border-gray-200 pl-4 text-gray-700 italic">
-                "Dream it. Make it real." — Our north star: creativity, precision
+                "Dream it. Make it real." Our north star: creativity, precision
                 and passion in every delivery.
               </blockquote>
             </div>
