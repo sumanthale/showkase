@@ -17,6 +17,7 @@ export default function Navigation() {
     { name: "Services", href: "#services" },
     { name: "Story", href: "#story" },
     { name: "Work", href: "#work" },
+    { name: "Team", href: "#team" },
     { name: "Contact", href: "#contact" },
   ];
 
