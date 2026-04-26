@@ -17,6 +17,7 @@ export default function Navigation() {
     { name: "Services", href: "#services" },
     { name: "Story", href: "#story" },
     { name: "Work", href: "#work" },
+    { name: "Team", href: "#team" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -33,14 +34,13 @@ export default function Navigation() {
           {/* Logo */}
           <a href="#" className="flex items-center justify-center">
             <img
-              src="https://showkasehouse.com/wp-content/uploads/2018/10/logo.png"
+              src="https://res.cloudinary.com/defswxqkw/image/upload/v1771946188/Showkase_white_hq_zynexw.png"
               alt="logo"
               className="
       w-28      /* default mobile width */
       sm:w-32   /* small screens */
       md:w-40   /* tablets */
       lg:w-48   /* desktops */
-      xl:w-56   /* large desktops */
 
       h-auto    /* maintain aspect ratio */
       object-contain

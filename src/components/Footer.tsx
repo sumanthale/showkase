@@ -1,4 +1,4 @@
-import { Instagram, Linkedin, Twitter, Youtube, Heart } from 'lucide-react';
+import { Instagram, Linkedin, Twitter, Youtube, Heart, Facebook } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <h3 className="text-2xl font-bold mb-4">
 
-                          <img src="https://showkasehouse.com/wp-content/uploads/2018/10/logo.png" alt="lo" />
+                          <img src="https://res.cloudinary.com/defswxqkw/image/upload/v1771946188/Showkase_white_hq_zynexw.png" alt="logo" />
 
             </h3>
             <p className="text-gray-400 mb-6 leading-relaxed">
@@ -19,28 +19,35 @@ export default function Footer() {
             </p>
             <div className="flex items-center gap-3">
               <a
-                href="#"
+                href="https://www.facebook.com/showkasehouse/"
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300"
+                aria-label="Facebook"
+              >
+                <Facebook size={18} />
+              </a>
+              <a
+                href="https://www.instagram.com/showkase_house/"
                 className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300"
                 aria-label="Instagram"
               >
                 <Instagram size={18} />
               </a>
               <a
-                href="#"
+                href="https://www.linkedin.com/company/showkasehouse"
                 className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300"
                 aria-label="LinkedIn"
               >
                 <Linkedin size={18} />
               </a>
               <a
-                href="#"
+                href="https://twitter.com/SHOWKASEHOUSE"
                 className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300"
                 aria-label="Twitter"
               >
                 <Twitter size={18} />
               </a>
               <a
-                href="#"
+                href="https://www.youtube.com/channel/UC75CyvcC6afvqy87Y9ZD9TQ"
                 className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all duration-300"
                 aria-label="YouTube"
               >
